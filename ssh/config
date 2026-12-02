@@ -1,3 +1,9 @@
 # Machine-specific hosts live in ~/.ssh/config.local (not versioned)
 Include ~/.ssh/config.local
 Include ~/.colima/ssh_config
+
+# Prefer post-quantum key exchange. macOS ships /etc/ssh/crypto.conf, which puts the
+# classical ecdh-sha2-nistp256 first; this file is read before it, so this line wins.
+# `^` only moves these to the front: servers without them still negotiate the rest.
+Host *
+  KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512
